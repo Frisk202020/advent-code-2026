@@ -1,5 +1,5 @@
-const core = (data: string[], reverse: boolean) => {
-    const numbers = data.map((x) => Number.parseInt(x));
+const core = (data: string, reverse: boolean) => {
+    const numbers = data.split("\n").map((x) => Number.parseInt(x));
     const map = new Map<number, number>();
 
     for (const x of numbers) {
@@ -15,5 +15,5 @@ const core = (data: string[], reverse: boolean) => {
     return sorted[0] * sorted[1] * sorted[2];
 }
 
-export const task = (data: string[]) => core(data, true);
-export const task_hard = (data: string[]) => core(data, false);
+export const task: Task = (data: string) => core(data, true);
+export const task_hard: Task = (data: string) => core(data, false);
