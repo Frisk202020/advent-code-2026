@@ -29,7 +29,11 @@ async function main() {
     const data = readFileSync(`input/${day}/${file}.txt`).toString();
     const res = fn(data);
 
-    return res ? `Output : ${res}` : "task did not output";
+    return res !== undefined ? `Output : ${res}` : "task did not output";
 }
 
-console.log(await main());
+try {
+    console.log(await main());
+} catch(e) {
+    console.log("ERROR: " + e)
+}

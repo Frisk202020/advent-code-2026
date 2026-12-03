@@ -1,1 +1,1 @@
-type Task = (data: string) => any;
+type Task = (data: string) => number | string;
