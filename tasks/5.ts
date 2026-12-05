@@ -1,7 +1,11 @@
 class State {
+    cache: Set<number>;
+    cache_ordered: number[];
     internal: number[];
 
     constructor() {
+        this.cache = new Set();
+        this.cache_ordered = [];
         this.internal = [0];
     }
 
@@ -55,9 +59,13 @@ class State {
         return n;
     }
 
-    operation(op: string) {
+    operation(op: string, filter?: Set<number>): boolean {
         if (op[0] !== '[' || op[op.length - 1] !== ']') throw new Error(`Invalid OP (missing brackets) : ${op}`);
 
+        const n = this.merge()
+        this.cache.add(n);
+        this.cache_ordered.push(n);
+     
         switch(op[1]) {
             case '*': this.multiply(State.#from(op, 2)); break;
             case '/': this.divide(State.#from(op, 2)); break;
@@ -67,7 +75,54 @@ class State {
                 if (op[2] === '-') this.replace(State.#from(op, 1), State.#from(op, 4));
                 else this.push(State.#from(op, 1));
         }    
+
+        const n2 = this.merge();
+        return this.internal.length <= 4 && n2 > 0 && !this.cache.has(n2) && (filter === undefined || !filter.has(n2));
     }
+
+    revert() {
+        const n = this.cache_ordered.pop();
+        if (n === undefined) {
+            this.internal = [0];
+            return;
+        }
+
+        this.cache.delete(n);
+        this.internal = this.#split(n);
+    }
+}
+
+export const task_hard: Task = async (data) => {
+    const operations = data.split(' ');
+    const current_operations = [0, 0];
+    const outputs = new Set<number>([9]);
+    const max_opt = operations.length - 1;
+    const state = new State();
+
+    state.operation(operations[0]);
+    let cursor = 1;
+
+    while (cursor > 0) {
+        if (state.operation(operations[current_operations[current_operations.length - 1]], outputs)) {
+            outputs.add(state.merge());
+            current_operations.push(0);
+            
+            cursor++;
+            continue;
+        }
+
+        while (current_operations[cursor] >= max_opt) {
+            current_operations.pop();
+            state.revert();
+
+            cursor--;
+        }
+
+        state.revert();
+        current_operations[cursor]++;
+    }
+
+    return Array.from(outputs).reduce((a, b) => a + b);
 }
 
 export const task: Task = async (data) => {
