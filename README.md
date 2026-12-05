@@ -3,12 +3,12 @@
 My solutions for [Advent of code 2026](). To run :
 
 ```bash
-bun index.ts <DAY> <SECTION>
+bun index.ts day=<DAY> section=<SECTION> file=[FILE]
 ```
 
 - DAY : `1..12`
 - SECTION : `0` or `1`
-- Specify `--test` as the last argument to use the test input
+- FILE : name of file (defaults to `input`)
 
-Input files should be located in `input/<DAY>/<input or test>.md`
+Input files should be located in `input/<DAY>/<FILE>.md`
 
