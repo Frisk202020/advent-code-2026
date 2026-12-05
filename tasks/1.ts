@@ -15,5 +15,5 @@ const core = (data: string, reverse: boolean) => {
     return sorted[0] * sorted[1] * sorted[2];
 }
 
-export const task: Task = (data: string) => core(data, true);
-export const task_hard: Task = (data: string) => core(data, false);
+export const task: Task = async (data: string) => core(data, true);
+export const task_hard: Task = async (data: string) => core(data, false);

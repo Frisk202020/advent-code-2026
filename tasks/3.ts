@@ -15,7 +15,7 @@ function main(data: string, computation: (data: string[], i: number, j: number) 
     return squares;
 }
 
-export const task: Task = (data) => main(data, (row_data, i, j) => {
+export const task: Task = async (data) => main(data, (row_data, i, j) => {
     let squares = 0;
 
     for (let k = i + 1; k < row_data.length; k++) {
@@ -31,7 +31,7 @@ export const task: Task = (data) => main(data, (row_data, i, j) => {
     return squares;
 });
 
-export const task_hard: Task = (data) => main(data, (row_data, y1, x1) => {
+export const task_hard: Task = async (data) => main(data, (row_data, y1, x1) => {
     let squares = 0; 
 
     for (let y2 = y1 + 1; y2 < row_data.length; y2++) {

@@ -28,7 +28,7 @@ function get_distance(from: string, to: string) {
     return n;
 }
 
-export const task: Task = (data: string) => {
+export const task: Task = async (data: string) => {
     const rowData = "r" + data;
     let distance = 0;
     
@@ -37,7 +37,7 @@ export const task: Task = (data: string) => {
     return distance;
 }
 
-export const task_hard: Task = (data: string) => {
+export const task_hard: Task = async (data: string) => {
     const rowData = data;
     const amounts = new Map(colors.map((x) => [x, 0]));
 
