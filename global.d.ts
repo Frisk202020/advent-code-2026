@@ -1,1 +1,1 @@
-type Task = (data: string) => number | string;
+type Task = (data: string) => Promise<number | string>;

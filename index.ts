@@ -27,7 +27,7 @@ async function main() {
     if (!fn) return `Module ${day} does not define ${fnName}`;
 
     const data = readFileSync(`input/${day}/${file}.txt`).toString();
-    const res = fn(data);
+    const res = await fn(data);
 
     return res !== undefined ? `Output : ${res}` : "task did not output";
 }
